@@ -1,0 +1,163 @@
+{\rtf1\ansi\deff0
+{\fonttbl
+{\f0 Calibri;}
+{\f1 Arial;}
+}
+\viewkind4\uc1\pard\sa220\sl276\slmult1\f0\fs24\b MANUAL DE LA APP - MUNDIAL 2026\b0\par
+\pard\sa180\sl276\slmult1 Este documento explica c\'f3mo fue armada la aplicaci\'f3n, c\'f3mo funciona cada pantalla y c\'f3mo se guardan los votos.\par
+\par
+\b 1. Objetivo general\b0\par
+La app fue dise\'f1ada para registrar la predicci\'f3n de alumnos sobre los semifinalistas y la combinaci\'f3n final del Mundial 2026. El sistema permite seleccionar curso, buscar alumno, registrar un solo voto por alumno y luego revisar todos los votos ya guardados.\par
+\par
+\b 2. Tecnolog\'edas usadas\b0\par
+- React con Vite para la interfaz.\par
+- CSS propio para estilos, animaciones y dise\'f1o responsive.\par
+- LocalStorage del navegador para guardar los votos en la misma computadora.\par
+- Componentes separados para organizar mejor cada pantalla.\par
+\par
+\b 3. Estructura principal del proyecto\b0\par
+Carpeta principal:\par
+- src/App.jsx: coordina toda la app, las pantallas y la l\'f3gica central.\par
+- src/App.css: contiene todo el dise\'f1o visual.\par
+- src/data.js: guarda cursos, alumnos, pa\'edses y configuraciones generales.\par
+- src/components/CursoSelector.jsx: selector de curso.\par
+- src/components/AlumnoSelector.jsx: b\'fasqueda y selecci\'f3n de alumnos.\par
+- src/components/Finalistas.jsx: pantalla de elecci\'f3n de pa\'edses.\par
+- src/components/Bracket.jsx: pantalla visual de llaves estilo FIFA.\par
+- src/components/Confirmacion.jsx: pantalla final con votos guardados, grupos y sorteo.\par
+- public/video-mundial.mp4: video de fondo.\par
+- public/estrella.png: estrella giratoria de la portada.\par
+- src/assets/hero.png: imagen animada principal de la primera pantalla.\par
+\par
+\b 4. Flujo general de la aplicaci\'f3n\b0\par
+La app est\'e1 dividida en 4 pantallas:\par
+\par
+\b Pantalla 1 - Inicio\b0\par
+Funciones principales:\par
+- Muestra la estrella giratoria arriba del t\'edtulo "Mundial 2026".\par
+- Muestra una imagen en movimiento en la zona central.\par
+- Muestra tres burbujas inferiores con:\par
+  participantes totales,\par
+  votos hechos,\par
+  votos faltantes.\par
+- Permite seleccionar el curso.\par
+- Permite buscar y elegir un alumno.\par
+- Solo aparecen alumnos que todav\'eda no votaron en ese curso.\par
+\par
+\b Pantalla 2 - Selecci\'f3n de semifinalistas\b0\par
+Funciones principales:\par
+- Muestra el video de fondo.\par
+- Permite elegir un pa\'eds del grupo Am\'e9rica y otro del grupo Europa.\par
+- Muestra una vista previa del cruce seleccionado.\par
+- Tiene el bot\'f3n "Generar llaves" para pasar a la siguiente pantalla.\par
+\par
+\b Pantalla 3 - Llaves\b0\par
+Funciones principales:\par
+- Muestra una composici\'f3n visual inspirada en llaves tipo FIFA.\par
+- Presenta octavos y cuartos de ambos lados.\par
+- Resalta visualmente los pa\'edses elegidos por el alumno.\par
+- Permite volver a elegir o guardar definitivamente el voto.\par
+\par
+\b Pantalla 4 - Confirmaci\'f3n y revisi\'f3n\b0\par
+Funciones principales:\par
+- Muestra todos los votos guardados.\par
+- Separa los votos por curso.\par
+- Dentro de cada curso, agrupa a los alumnos por la misma combinaci\'f3n elegida.\par
+- Destaca el grupo correcto para el sorteo.\par
+- Muestra si ya existe ganador del sorteo o si hay un solo alumno correcto.\par
+- Una vez guardado el voto, ya no se modifica.\par
+\par
+\b 5. L\'f3gica de guardado de votos\b0\par
+Los votos se guardan en LocalStorage usando una clave interna del navegador.\par
+\par
+Cada voto guarda estos datos:\par
+- id del voto\par
+- nombre del alumno\par
+- curso\par
+- pa\'eds de Am\'e9rica elegido\par
+- pa\'eds de Europa elegido\par
+- combinaci\'f3n completa\par
+- si la combinaci\'f3n es correcta o no\par
+- fecha y hora de registro\par
+\par
+Regla importante:\par
+- un alumno no puede volver a votar si ya tiene un voto guardado en su curso.\par
+\par
+\b 6. C\'f3mo se evita el voto duplicado\b0\par
+Cuando se selecciona un curso, la app revisa los votos ya guardados y arma una lista de alumnos que ya votaron. Esos alumnos quedan fuera de la lista disponible. As\'ed se evita que aparezcan otra vez para una nueva carga.\par
+\par
+\b 7. Agrupaci\'f3n de votos por curso y por combinaci\'f3n\b0\par
+La pantalla final toma todos los votos y los organiza de esta forma:\par
+- Primer nivel: curso.\par
+- Segundo nivel: combinaci\'f3n elegida.\par
+- Tercer nivel: alumnos que comparten esa misma elecci\'f3n.\par
+\par
+Esto permite ver claramente:\par
+- qu\'e9 alumnos votaron igual,\par
+- qu\'e9 curso tiene m\'e1s coincidencias,\par
+- qu\'e9 grupo coincide con la combinaci\'f3n oficial.\par
+\par
+\b 8. Combinaci\'f3n oficial y sorteo\b0\par
+La app tiene definida una combinaci\'f3n oficial dentro de src/data.js.\par
+\par
+Actualmente la configuraci\'f3n es:\par
+- Am\'e9rica: Argentina\par
+- Europa: Espa\'f1a\par
+\par
+Funcionamiento del sorteo:\par
+- Si nadie eligi\'f3 la combinaci\'f3n oficial, no hay sorteo.\par
+- Si solo un alumno la eligi\'f3, ese alumno queda como ganador autom\'e1tico.\par
+- Si m\'e1s de un alumno eligi\'f3 correctamente, la app hace un sorteo aleatorio.\par
+- El resultado del sorteo tambi\'e9n se guarda en LocalStorage.\par
+\par
+\b 9. Dise\'f1o visual\b0\par
+La app usa una est\'e9tica oscura con inspiraci\'f3n deportiva. Los criterios visuales principales fueron:\par
+- portada con estrella giratoria,\par
+- imagen con movimiento,\par
+- burbujas transl\'facidas para datos,\par
+- video visible en pantallas intermedias,\par
+- tarjetas con contraste para que se distingan sobre el video,\par
+- llaves centrales con estilo de torneo.\par
+\par
+\b 10. Responsive y visualizaci\'f3n\b0\par
+Los estilos fueron preparados para que la app pueda adaptarse a pantallas m\'e1s chicas. En celular o ventanas angostas:\par
+- las columnas pasan a una sola columna,\par
+- los botones se estiran al ancho disponible,\par
+- los bloques grandes se apilan uno debajo del otro.\par
+\par
+\b 11. Archivos m\'e1s importantes para futuras modificaciones\b0\par
+Si se quiere cambiar algo puntual, estos son los archivos principales:\par
+\par
+- Cambiar cantidad de participantes: src/data.js\par
+- Cambiar combinaci\'f3n oficial: src/data.js\par
+- Cambiar cursos o alumnos: src/data.js\par
+- Cambiar dise\'f1o general: src/App.css\par
+- Cambiar l\'f3gica del flujo: src/App.jsx\par
+- Cambiar agrupaci\'f3n final y sorteo: src/components/Confirmacion.jsx y src/App.jsx\par
+- Cambiar las llaves visuales: src/components/Bracket.jsx y src/data.js\par
+\par
+\b 12. Limitaciones actuales\b0\par
+Por ahora la app guarda los votos solamente en el navegador local. Eso significa:\par
+- si se usa otra computadora, no aparecen los mismos votos,\par
+- si se borra el almacenamiento del navegador, se pierden los datos,\par
+- no existe todav\'eda una base de datos online compartida.\par
+\par
+\b 13. Mejoras futuras recomendadas\b0\par
+- Conectar la app a Firebase o Firestore para guardar votos online.\par
+- Crear panel administrador con clave.\par
+- Exportar votos a Excel o PDF.\par
+- Mostrar ganador final con una pantalla especial.\par
+- Permitir fijar la combinaci\'f3n oficial desde un panel de configuraci\'f3n.\par
+- Ajustar a\'fan m\'e1s la pantalla de llaves para que se parezca al dise\'f1o oficial de FIFA.\par
+\par
+\b 14. Resumen final\b0\par
+La app qued\'f3 organizada como un proyecto React limpio, con pantallas separadas, votos persistidos localmente y una l\'f3gica clara para:\par
+- elegir alumno,\par
+- registrar un solo voto,\par
+- agrupar por curso,\par
+- separar por combinaci\'f3n,\par
+- detectar aciertos,\par
+- realizar sorteo si hay m\'e1s de un alumno correcto.\par
+\par
+Documento generado para acompa\'f1ar el proyecto Mundial 2026.\par
+}
