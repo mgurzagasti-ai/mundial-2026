@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import heroImage from "./assets/hero.png";
 import "./App.css";
 import AlumnoSelector from "./components/AlumnoSelector";
 import Bracket from "./components/Bracket";
@@ -266,14 +265,6 @@ function App() {
           <h1>Mundial 2026</h1>
           <div className="sedes">USA • Canadá • México</div>
           <p className="subtitulo">Predicción escolar de semifinalistas y finalistas</p>
-
-          <div className="hero-bubble">
-            <img
-              className="hero-flotante"
-              src={heroImage}
-              alt="Imagen animada del Mundial 2026"
-            />
-          </div>
 
           <div className="glass-panel">
             <CursoSelector

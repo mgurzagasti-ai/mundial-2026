@@ -6,7 +6,7 @@
   --oro-fuerte: #f4a80a;
   --texto: #f8fbff;
   --borde: rgba(255, 255, 255, 0.16);
-  --glass: rgba(10, 16, 31, 0.46);
+  --glass: rgba(8, 15, 32, 0.72);
   --glass-soft: rgba(255, 255, 255, 0.08);
   --verde: #50e3a4;
   --sombra: 0 24px 80px rgba(0, 0, 0, 0.45);
@@ -50,9 +50,9 @@ button {
 
 .app-estadio {
   background:
-    radial-gradient(circle at top, rgba(249, 203, 82, 0.18), transparent 30%),
-    linear-gradient(rgba(4, 7, 20, 0.38), rgba(3, 6, 14, 0.82)),
-    url("/estadio.jpg") center / cover no-repeat;
+    radial-gradient(circle at top, rgba(249, 203, 82, 0.1), transparent 26%),
+    linear-gradient(rgba(2, 12, 28, 0.1), rgba(3, 8, 18, 0.36)),
+    url("/estadio.jpg") center center / cover no-repeat fixed;
 }
 
 .video-fondo,
@@ -69,7 +69,7 @@ button {
 }
 
 .overlay {
-  background: linear-gradient(180deg, rgba(3, 7, 18, 0.3), rgba(2, 3, 10, 0.84));
+  background: linear-gradient(180deg, rgba(3, 7, 18, 0.18), rgba(2, 3, 10, 0.48));
 }
 
 .overlay-video {
@@ -111,11 +111,11 @@ button {
 .shell {
   width: min(1200px, 100%);
   padding: 32px;
-  border: 1px solid var(--borde);
+  border: 1px solid transparent;
   border-radius: 32px;
-  background: rgba(5, 9, 19, 0.48);
-  box-shadow: var(--sombra);
-  backdrop-filter: blur(16px);
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 
 .transparent-shell {
@@ -127,6 +127,13 @@ button {
   justify-items: center;
   gap: 18px;
   text-align: center;
+}
+
+.home-shell h1,
+.home-shell .fifa,
+.home-shell .sedes,
+.home-shell .subtitulo {
+  text-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
 }
 
 .fifa,
@@ -194,7 +201,6 @@ h3 {
   filter: drop-shadow(0 0 18px rgba(249, 203, 82, 0.55));
 }
 
-.hero-bubble,
 .glass-panel,
 .stat-bubble,
 .equipo-preview,
@@ -205,25 +211,16 @@ h3 {
   backdrop-filter: blur(16px);
 }
 
-.hero-bubble {
-  width: min(320px, 72vw);
-  padding: 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.hero-flotante {
-  display: block;
-  width: 100%;
-  height: auto;
-  animation: float 4.6s ease-in-out infinite;
-}
-
 .glass-panel {
   width: min(720px, 100%);
   padding: 24px;
   border-radius: 28px;
-  background: var(--glass);
+  border-color: rgba(249, 203, 82, 0.18);
+  background:
+    linear-gradient(180deg, rgba(7, 18, 40, 0.78), rgba(6, 12, 28, 0.88));
+  box-shadow:
+    0 24px 60px rgba(1, 6, 18, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .field-label {
@@ -240,9 +237,9 @@ h3 {
 .buscador {
   width: 100%;
   padding: 16px 18px;
-  border: 1px solid var(--borde);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.07);
   color: var(--texto);
 }
 
@@ -331,8 +328,9 @@ h3 {
   gap: 6px;
   padding: 16px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(8, 17, 37, 0.72), rgba(6, 12, 28, 0.82));
   text-align: center;
+  border-color: rgba(249, 203, 82, 0.14);
 }
 
 .stat-bubble strong,
@@ -634,17 +632,6 @@ h3 {
 
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-10px);
   }
 }
 

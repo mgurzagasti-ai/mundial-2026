@@ -12,9 +12,6 @@ function Finalistas({
     <div className="screen shell transparent-shell">
       <div className="section-kicker">Pantalla 2</div>
       <h2>Elegí los dos semifinalistas que querés llevar al cruce final</h2>
-      <p className="texto-secundario centrado">
-        Un país a la izquierda, otro a la derecha, con el video de fondo visible.
-      </p>
 
       <div className="selection-summary">
         <div className="preview-final bubble-row">
